@@ -1,4 +1,5 @@
 add_executable(tests tests.cpp)
 target_link_libraries(tests PRIVATE dns::libdns GTest::gtest_main)
+target_compile_definitions(tests PRIVATE DNS_TEST_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 include(GoogleTest)
 gtest_discover_tests(tests)

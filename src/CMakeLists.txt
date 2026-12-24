@@ -1,4 +1,4 @@
-add_library(libdns DirectoryNode.cpp FileScanner.cpp)
+add_library(libdns DirectoryNode.cpp FileScanner.cpp TerminalApp.cpp)
 add_library(dns::libdns ALIAS libdns)
 target_link_libraries(libdns PRIVATE fmt::fmt)
 

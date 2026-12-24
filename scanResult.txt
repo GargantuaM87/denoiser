@@ -1,0 +1,12 @@
+----------------------------------------
+arcDebugger/[1;34msrc[0m: [1;37m71.2 KB[0m
+arcDebugger/[1;34minclude[0m: [1;37m70.8 KB[0m
+include/[1;34mlibadb[0m: [1;37m70.8 KB[0m
+arcDebugger/[1;34mtools[0m: [1;37m55.0 KB[0m
+tools/[1;34madb.cpp[0m: [1;37m27.1 KB[0m
+arcDebugger/[1;34mtest[0m: [1;37m22.5 KB[0m
+src/[1;34mprocess.cpp[0m: [1;37m19.9 KB[0m
+libadb/[1;34mdetail[0m: [1;37m19.0 KB[0m
+src/[1;34mdwarf.cpp[0m: [1;37m18.5 KB[0m
+test/[1;34mtests.cpp[0m: [1;37m18.1 KB[0m
+----------------------------------------

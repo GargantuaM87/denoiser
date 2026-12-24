@@ -53,6 +53,8 @@ dns::DirectoryNode::DirectoryNode(std::filesystem::path path, std::set<std::stri
    	dns::Error::send("This path does not exist");
 	if(access(path.c_str(), R_OK) != 0)
 		dns::Error::send_errno("Could not read file");
+	if(!std::filesystem::is_directory(path))
+		dns::Error::send("This path is not a directory");
 
 	this->path = path;
 	this->name = path.filename();
@@ -79,7 +81,7 @@ uintmax_t dns::DirectoryNode::aggregate_directory() {
 			files.push_back({entry.path()}); 
 		}
 		else if(entry.is_directory()) {
-			dns::DirectoryNode directory{entry.path()};
+			dns::DirectoryNode directory{entry.path(), ignoreSet};
 			subdirectories.push_back(directory);
 			directorySize += directory.g_size();
 		}

@@ -8,15 +8,17 @@
 #include "../include/libdns/Error.hpp"
 
 TEST(DirectoryNodeTest, EmptyDirectory) {
-	if(mkdir("./testdir", 0777) == -1)
-		std::cerr << "Error: " << strerror(errno) << std::endl;
+	std::filesystem::path testDir = std::filesystem::temp_directory_path() / "denoiser_empty_directory";
+	std::filesystem::remove_all(testDir);
+	std::filesystem::create_directory(testDir);
 
-	dns::DirectoryNode emptyDir{std::filesystem::path{"./testdir"}};
+	dns::DirectoryNode emptyDir{testDir};
 	EXPECT_EQ(emptyDir.g_size(), 0);
+	std::filesystem::remove_all(testDir);
 }
 
 TEST(DirectoryNodeTest, NestedDirectorySize) {
-	dns::DirectoryNode testNode{"/home/ayinde-abrams/Documents/Denoiser/include/"};
+	dns::DirectoryNode testNode{std::filesystem::path{DNS_TEST_SOURCE_DIR} / "include"};
 
 	std::uintmax_t totalSize = 0;
 
@@ -40,7 +42,7 @@ TEST(DirectoryNodeTest, UnreadableDirectory) {
 }
 
 TEST(FileInfoTest, SizeMatches) {
-	std::filesystem::path path{"/home/ayinde-abrams/Documents/Denoiser/CMakeLists.txt"};
+	std::filesystem::path path = std::filesystem::path{DNS_TEST_SOURCE_DIR} / "CMakeLists.txt";
 
 	dns::FileInfo fInfo{path};
 

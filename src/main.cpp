@@ -1,3 +1,4 @@
+#include "libdns/TerminalApp.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -26,13 +27,12 @@
 
 
 
-void main_loop(dns::DirectoryNode& dir) {
+void main_loop(dns::TerminalApp& app) {
 	char* line = nullptr;
-	dns::FileScanner fs{};
 	while ((line = readline("dns> ")) != nullptr) {
 		std::string line_str;
 
-		if(line == std::string_view("")) {
+		if(line[0] == '\0') {
 			free(line);
 			if(history_length > 0) {
 				line_str = history_list()[history_length - 1]->line;
@@ -45,7 +45,7 @@ void main_loop(dns::DirectoryNode& dir) {
 		}
 		if(!line_str.empty()) {
 			try {
-				fs.handle_command(dir, line_str);
+				app.handle_command(line_str);
 			}
 			catch(const dns::Error& err) {
 				std::cout << err.what() << std::endl;
@@ -64,8 +64,8 @@ int main(int args, const char** argv) {
 					ignoreSet.insert(argv[i]);
 				}
 			}
-			dns::DirectoryNode dir{argv[1], ignoreSet};
-			main_loop(dir);
+			dns::TerminalApp app{argv[1], ignoreSet};
+			main_loop(app);
 		}	
 		catch(const dns::Error& err) {
 			std::cout << err.what() << std::endl;
