@@ -9,7 +9,7 @@ namespace dns {
 	class ScanResult {
 		public:
 			ScanResult() {
-					resultPath = "scanResult.txt";
+				resultPath = "scanResult.txt";
 				resultFile = std::ofstream{resultPath};
 
 				if(!resultFile.is_open()) {
@@ -17,10 +17,15 @@ namespace dns {
 				}
 			}
 
+			/*~ScanResult() {
+				if(!std::filesystem::remove(resultPath)) {
+					Error::send("Failed to remove scan result file!");
+				}
+			}*/
+
 			const std::filesystem::path g_result_path() const { return resultPath; }
 				std::ofstream& g_result_file() { return resultFile; }
 	
-
 		private:
 			std::filesystem::path resultPath;
 			std::ofstream resultFile;

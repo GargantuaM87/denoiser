@@ -126,6 +126,8 @@ dns::ScanResult dns::FileScanner::min_files(std::string_view size) {
 			result.g_result_file() << file.g_path().parent_path().filename().c_str() << "/" << ansi(file.g_name(), BLUE, 1) << ": " << ansi(humanize_size(file.g_size()), WHITE, 1) << "\n";
 		}
 	}
+	result.g_result_file() << "----------------------------------------\n";	
+
 	return result;
 }
 
@@ -145,6 +147,7 @@ dns::ScanResult dns::FileScanner::find_file_ext(std::string ext) {
 			result.g_result_file() << file.g_path().parent_path().filename().c_str() << "/" << ansi(file.g_name(), BLUE, 1) << ": " << ansi(humanize_size(file.g_size()), WHITE, 1) << "\n";
 		}
 	}
+	result.g_result_file() << "----------------------------------------\n";	
 	return result;
 }
 

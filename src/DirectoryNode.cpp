@@ -78,10 +78,12 @@ uintmax_t dns::DirectoryNode::aggregate_directory() {
 
 		else if(entry.is_regular_file()) {
 			directorySize += entry.file_size();
+			++num_files;
 			files.push_back({entry.path()}); 
 		}
 		else if(entry.is_directory()) {
 			dns::DirectoryNode directory{entry.path(), ignoreSet};
+			++num_directories;
 			subdirectories.push_back(directory);
 			directorySize += directory.g_size();
 		}
