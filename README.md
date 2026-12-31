@@ -17,7 +17,6 @@ Can help get rid of accumulated gigabytes of build artifacts, dependency caches,
 - CMake 3.20 or newer
 - A C++20 compiler 
 - The following dependences:
-    - `libedit`
     - `fmt`
     - `GoogleTest` (only if testing)
 
@@ -50,24 +49,23 @@ The CLI binary is listed under `build/src` as `denoiser`
 
 ### To Start
 ```bash
-./build/src/denoiser ~/whatever-path <ignore-set>
+./build/src/denoiser ~/whatever-path tree --human --ignore build .git
 ```
 
-The `ignore-set` is a list of space separated arguments which makes the scanner ignore files and directories of those provided names.
-
-The command loop is interactive and commands will continue operating on the current set directory until changed.
+Each invocation scans the specified directory, runs one command, prints its result, and exits. Pass multiple file or directory names after a single `--ignore`, separated by spaces.
 
 ### Commands
 ``` 
-tree - Commands for visualizing a directory tree
-setdir - Commands for changing the current operating directory 
-search - Commands for finding and filtering for specific file information
-help - Commands for finding more information about commands 
+denoiser <directory> tree [--human] [--ignore <name> ...]
+denoiser <directory> search --largest [--dir|--file] <n> [--ignore <name> ...]
+denoiser <directory> search --min-size <size> [--ignore <name> ...]
+denoiser <directory> search --extension <ext> [--ignore <name> ...]
+denoiser help
 ```
-The general help menu after calling `help` within the program loop. More information can be gleaned by calling `help` then the command name.
+Run `denoiser help` to print the command syntax.
 
 ## Limitations
-- So far, operating on giant directories is a very slow task unless the user provides a good `ignore-set`
+- So far, operating on giant directories is a very slow task unless the user excludes large directories with `--ignore`
 - Of course operating on directories with insufficient permissions is a no-go. 
 
 ## Future Plans

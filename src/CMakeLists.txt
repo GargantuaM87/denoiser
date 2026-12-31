@@ -29,22 +29,6 @@ target_compile_options(denoiser PRIVATE
 	-Wpedantic
 )
 
-find_path(EDITLINE_INCLUDE_DIR editline/readline.h)
-find_library(EDITLINE_LIBRARY edit)
-if(EDITLINE_INCLUDE_DIR
-	AND EXISTS "${EDITLINE_INCLUDE_DIR}/editline/readline.h"
-	AND EDITLINE_LIBRARY
-	AND EXISTS "${EDITLINE_LIBRARY}")
-	target_include_directories(denoiser PRIVATE ${EDITLINE_INCLUDE_DIR})
-	target_link_libraries(denoiser PRIVATE ${EDITLINE_LIBRARY})
-else()
-	find_path(READLINE_INCLUDE_DIR readline/readline.h REQUIRED)
-	find_library(READLINE_LIBRARY readline REQUIRED)
-	target_include_directories(denoiser PRIVATE ${READLINE_INCLUDE_DIR})
-	target_compile_definitions(denoiser PRIVATE DNS_USE_READLINE)
-	target_link_libraries(denoiser PRIVATE ${READLINE_LIBRARY})
-endif()
-
 include(GNUInstallDirs)
 install(TARGETS libdns
 	EXPORT dns-targets

@@ -14,11 +14,10 @@ namespace dns {
 			TerminalApp(std::filesystem::path path, std::set<std::string> ignoreSet) {
 				fs = FileScanner{path, ignoreSet};
 			}
-			void handle_command(std::string_view line);
+			void handle_command(std::vector<std::string>& args);
 			void print_help(const std::vector<std::string>& args);
 			void print_scan_result(ScanResult& result);
 			void build_tree_command(std::vector<std::string>& args);
-			void set_directory_command(std::vector<std::string>& args);
 			void search_command(std::vector<std::string>& args);
 
 		private:

@@ -10,23 +10,14 @@
 #include <cmath>
 #include <vector>
 #include <iostream>
+#include <algorithm>
+#include <set>
 
 namespace {
 	bool is_prefix(std::string_view str, std::string_view of) {
 		if(str.size() > of.size()) return false;
 
 		return std::equal(str.begin(), str.end(), of.begin());
-	}
-
-	std::vector<std::string> split(std::string_view str, char delimiter) {
-		std::vector<std::string> out {};
-		std::stringstream ss {std::string{str}};
-		std::string item;
-
-		while(std::getline(ss, item, delimiter)) {
-			out.push_back(item);
-		}
-		return out;
 	}
 }
 
@@ -45,7 +36,6 @@ void dns::TerminalApp::print_help(const std::vector<std::string>& args) {
 	if(args.size() == 1) {
 		std::cerr << R"(Available Commands:
 	tree - Commands for visualizing a directory tree
-	setdir - Commands for changing the current operating directory 
 	search - Commands for finding and filtering for specific file information
 )";
 	}
@@ -56,12 +46,6 @@ void dns::TerminalApp::print_help(const std::vector<std::string>& args) {
 	
 	-h, --human
 	output directory tree with human readable sizes
-)";
-	}
-	else if(is_prefix(args[1], "setdir")) {
-		std::cerr << R"(Available Commands:
-	setdir - change the current operating directory
-	setdir <args>
 )";
 	}
 	else if(is_prefix(args[1], "search")) {
@@ -104,7 +88,7 @@ void dns::TerminalApp::search_command(std::vector<std::string>& args) {
 			bool filterFile = false;
 
 			if(args.size() == 3) {
-				limit = std::atoi(args[2].c_str());		
+				limit = std::atoi(args[2].c_str());
 			}
 
 			else {
@@ -144,24 +128,6 @@ void dns::TerminalApp::search_command(std::vector<std::string>& args) {
 	print_scan_result(result);
 }
 
-void dns::TerminalApp::set_directory_command(std::vector<std::string>& args) {
-	if(args.size() >= 2) {
-		std::filesystem::path path = args[1];
-
-		std::set<std::string> ignoreSet;
-
-		if(args.size() > 2) {
-			for(std::size_t i = 2; i < args.size(); i++) {
-				ignoreSet.insert(args[i]);
-			}
-		}
-		fs.change_dir(path, ignoreSet);
-	}
-	else {
-		print_help({"help", "setdir"});
-	}
-}
-
 void dns::TerminalApp::build_tree_command(std::vector<std::string>& args) {
 	 dns::ScanResult result; 
 	if(args.size() == 1) {
@@ -179,20 +145,22 @@ void dns::TerminalApp::build_tree_command(std::vector<std::string>& args) {
 	print_scan_result(result);
 }
 
-void dns::TerminalApp::handle_command(std::string_view line) {
-	auto args = split(line, ' ');
+void dns::TerminalApp::handle_command(std::vector<std::string>& args) {
+	if(args.empty()) {
+		dns::Error::send("A command is required");
+	}
 	auto command = args[0];
 
 	if(is_prefix(command, "tree")) {
 		build_tree_command(args);
 	}	
-	else if(is_prefix(command, "setdir")) {
-		set_directory_command(args);
-	}
 	else if(is_prefix(command, "search")) {
 		search_command(args);
 	}
 	else if(is_prefix(command, "help")) {
 		print_help({args});
+	}
+	else {
+		dns::Error::send("Unknown command: " + command);
 	}
 }
