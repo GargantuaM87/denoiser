@@ -11,9 +11,15 @@ namespace {
 		std::cout
 			<< "Usage:\n"
 			<< "  " << executable << " <directory> tree [--human] [--ignore <name> ...]\n"
-			<< "  " << executable << " <directory> search --largest [--dir|--file] <n> [--ignore <name> ...]\n"
-			<< "  " << executable << " <directory> search --min-size <size> [--ignore <name> ...]\n"
-			<< "  " << executable << " <directory> search --extension <ext> [--ignore <name> ...]\n"
+			<< "\t" << "Prints the directory in a tree format.\n"
+
+			<< "  " << executable << "<directory> search <parameter> [--ignore <name> ...]\n"
+			<< "\t" << "--largest [--dir | --file] <n>\n"
+			<< "\t\t" "Lists the n largest files with optional file and directory filters.\n"
+			<< "\t" << "--min-size <size>\n"
+			<< "\t\t" << "Lists files and directories that meet the minimum size requirement.\n"
+			<< "\t" << "--extension <ext>\n"
+			<< "\t\t" << "List files with the following extention.\n"
 			<< "  " << executable << " help\n";
 	}
 }

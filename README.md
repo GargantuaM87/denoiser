@@ -56,11 +56,16 @@ Each invocation scans the specified directory, runs one command, prints its resu
 
 ### Commands
 ``` 
-denoiser <directory> tree [--human] [--ignore <name> ...]
-denoiser <directory> search --largest [--dir|--file] <n> [--ignore <name> ...]
-denoiser <directory> search --min-size <size> [--ignore <name> ...]
-denoiser <directory> search --extension <ext> [--ignore <name> ...]
-denoiser help
+ /home/ayinde-abrams/Documents/Denoiser/build/src/denoiser <directory> tree [--human] [--ignore <name> ...]
+	Prints the directory in a tree format.
+  /home/ayinde-abrams/Documents/Denoiser/build/src/denoiser<directory> search <parameter> [--ignore <name> ...]
+	--largest [--dir | --file] <n>
+		Lists the n largest files with optional file and directory filters.
+	--min-size <size>
+		Lists files and directories that meet the minimum size requirement.
+	--extension <ext>
+		List files with the following extention.
+  /home/ayinde-abrams/Documents/Denoiser/build/src/denoiser help
 ```
 Run `denoiser help` to print the command syntax.
 
