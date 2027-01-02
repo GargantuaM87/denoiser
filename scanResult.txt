@@ -1,77 +1,43 @@
-[1;34marcDebugger[0m   [1;37m244.1 KB[0m
-   |
-   |- [1;34minclude[0m   [1;37m70.8 KB[0m
-      |
-      |- [1;34mlibadb[0m   [1;37m70.8 KB[0m
-         |
-         |- [1;34mdetail[0m   [1;37m19.0 KB[0m
-            |- registers.inc  [1;37m4.8 KB[0m
-            |- dwarf.h  [1;37m14.2 KB[0m
-         |- bit.hpp  [1;37m1.8 KB[0m
-         |- stopPoint_collection.hpp  [1;37m7.1 KB[0m
-         |- dwarf.hpp  [1;37m7.3 KB[0m
-         |- error.hpp  [1;37m859 B[0m
-         |- types.hpp  [1;37m5.5 KB[0m
-         |- registers.hpp  [1;37m1.8 KB[0m
-         |- pipe.hpp  [1;37m1.2 KB[0m
-         |- syscalls.hpp  [1;37m201 B[0m
-         |- breakpoint_site.hpp  [1;37m2.2 KB[0m
-         |- elf.hpp  [1;37m3.8 KB[0m
-         |- process.hpp  [1;37m9.6 KB[0m
-         |- watchpoint.hpp  [1;37m2.2 KB[0m
-         |- parse.hpp  [1;37m3.3 KB[0m
-         |- register_info.hpp  [1;37m2.8 KB[0m
-         |- disassembler.hpp  [1;37m632 B[0m
-         |- target.hpp  [1;37m1.6 KB[0m
-   |
-   |- [1;34m.github[0m   [1;37m0 B[0m
-   |
-   |- [1;34mtest[0m   [1;37m22.5 KB[0m
-      |
-      |- [1;34mtargets[0m   [1;37m4.3 KB[0m
-         |- memory.cpp  [1;37m421 B[0m
-         |- reg_write.s  [1;37m1.2 KB[0m
-         |- anti_debugger.cpp  [1;37m1.2 KB[0m
-         |- end_immediately.cpp  [1;37m14 B[0m
-         |- reg_read.s  [1;37m701 B[0m
-         |- run_endlessly.cpp  [1;37m60 B[0m
-         |- hello_adb.cpp  [1;37m64 B[0m
-         |- CMakeLists.txt  [1;37m575 B[0m
-      |- tests.cpp  [1;37m18.1 KB[0m
-      |- CMakeLists.txt  [1;37m132 B[0m
-   |
-   |- [1;34msrc[0m   [1;37m71.2 KB[0m
-      |
-      |- [1;34minclude[0m   [1;37m11.2 KB[0m
-         |- syscalls.inc  [1;37m11.2 KB[0m
-      |- types.cpp  [1;37m587 B[0m
-      |- dwarf.cpp  [1;37m18.5 KB[0m
-      |- breakpoint_site.cpp  [1;37m2.2 KB[0m
-      |- watchpoint.cpp  [1;37m1.2 KB[0m
-      |- syscalls.cpp  [1;37m794 B[0m
-      |- registers.cpp  [1;37m3.9 KB[0m
-      |- pipe.cpp  [1;37m1.4 KB[0m
-      |- process.cpp  [1;37m19.9 KB[0m
-      |- disassembler.cpp  [1;37m1.3 KB[0m
-      |- elf.cpp  [1;37m7.7 KB[0m
-      |- target.cpp  [1;37m1.4 KB[0m
-      |- CMakeLists.txt  [1;37m1.1 KB[0m
-   |
-   |- [1;34m.vscode[0m   [1;37m5.8 KB[0m
-      |- settings.json  [1;37m5.8 KB[0m
-   |
-   |- [1;34mtools[0m   [1;37m55.0 KB[0m
-      |- adb.cpp  [1;37m27.1 KB[0m
-      |- run-clang-format.py  [1;37m12.3 KB[0m
-      |- run-clang-tidy.py  [1;37m15.4 KB[0m
-      |- CMakeLists.txt  [1;37m203 B[0m
-   |- .pre-commit-config.yaml  [1;37m400 B[0m
-   |- .gitattributes  [1;37m191 B[0m
-   |- .gitignore  [1;37m634 B[0m
-   |- .editorconfig  [1;37m288 B[0m
-   |- vcpkg.json  [1;37m60 B[0m
-   |- README.md  [1;37m2.9 KB[0m
-   |- .clang-format  [1;37m4.0 KB[0m
-   |- .cmake-format.yaml  [1;37m9.3 KB[0m
-   |- CMakeLists.txt  [1;37m395 B[0m
-   |- .clang-tidy  [1;37m745 B[0m
+----------------------------------------
+arcDebugger/[1;34mbuild[0m: [1;37m6.1 MB[0m
+build/[1;34msrc[0m: [1;37m2.5 MB[0m
+src/[1;34mlibadb.a[0m: [1;37m2.5 MB[0m
+build/[1;34mtest[0m: [1;37m2.5 MB[0m
+test/[1;34mtests[0m: [1;37m2.3 MB[0m
+build/[1;34mtools[0m: [1;37m893.8 KB[0m
+tools/[1;34madb[0m: [1;37m883.0 KB[0m
+test/[1;34mtargets[0m: [1;37m164.4 KB[0m
+api/[1;34mv1[0m: [1;37m148.9 KB[0m
+.cmake/[1;34mapi[0m: [1;37m148.9 KB[0m
+build/[1;34m.cmake[0m: [1;37m148.9 KB[0m
+v1/[1;34mreply[0m: [1;37m148.6 KB[0m
+arcDebugger/[1;34msrc[0m: [1;37m71.2 KB[0m
+include/[1;34mlibadb[0m: [1;37m70.8 KB[0m
+arcDebugger/[1;34minclude[0m: [1;37m70.8 KB[0m
+arcDebugger/[1;34mtools[0m: [1;37m55.0 KB[0m
+reply/[1;34mcache-v2-47fe2e92610bd4c37520.json[0m: [1;37m45.0 KB[0m
+tools/[1;34madb.cpp[0m: [1;37m27.1 KB[0m
+build/[1;34mMakefile[0m: [1;37m25.2 KB[0m
+build/[1;34mCMakeCache.txt[0m: [1;37m24.5 KB[0m
+arcDebugger/[1;34mtest[0m: [1;37m22.5 KB[0m
+targets/[1;34manti_debugger[0m: [1;37m22.3 KB[0m
+targets/[1;34mmemory[0m: [1;37m20.9 KB[0m
+targets/[1;34mhello_adb[0m: [1;37m20.1 KB[0m
+src/[1;34mprocess.cpp[0m: [1;37m19.9 KB[0m
+libadb/[1;34mdetail[0m: [1;37m19.0 KB[0m
+src/[1;34mdwarf.cpp[0m: [1;37m18.5 KB[0m
+test/[1;34mtests.cpp[0m: [1;37m18.1 KB[0m
+targets/[1;34mMakefile[0m: [1;37m17.5 KB[0m
+src/[1;34mMakefile[0m: [1;37m17.4 KB[0m
+targets/[1;34mrun_endlessly[0m: [1;37m16.9 KB[0m
+targets/[1;34mend_immediately[0m: [1;37m16.9 KB[0m
+targets/[1;34mreg_write[0m: [1;37m16.0 KB[0m
+targets/[1;34mhello[0m: [1;37m16.0 KB[0m
+targets/[1;34mreg_read[0m: [1;37m15.8 KB[0m
+tools/[1;34mrun-clang-tidy.py[0m: [1;37m15.4 KB[0m
+detail/[1;34mdwarf.h[0m: [1;37m14.2 KB[0m
+reply/[1;34mcodemodel-v2-67ae8ef66845dbe10b80.json[0m: [1;37m13.1 KB[0m
+tools/[1;34mrun-clang-format.py[0m: [1;37m12.3 KB[0m
+src/[1;34minclude[0m: [1;37m11.2 KB[0m
+include/[1;34msyscalls.inc[0m: [1;37m11.2 KB[0m
+----------------------------------------

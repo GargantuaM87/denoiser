@@ -1,10 +1,11 @@
 #include "libdns/TerminalApp.hpp"
+#include "libdns/ScanController.hpp"
+#include "libdns/Error.hpp"
 #include <iostream>
 #include <set>
 #include <string>
 #include <utility>
 #include <vector>
-#include "../include/libdns/Error.hpp"
 
 namespace {
 	void print_usage(const char* executable) {
@@ -56,7 +57,8 @@ int main(int argc, char** argv) {
 		}
 
 		dns::TerminalApp app{argv[1], std::move(ignoreSet)};
-		app.handle_command(commandArgs);
+		dns::ScanController scanController{app};
+		scanController.execute_command(commandArgs);
 	}
 	catch(const dns::Error& err) {
 		std::cerr << err.what() << '\n';
